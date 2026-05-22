@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ブロックくずして</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="game-shell" aria-label="ブロックくずして">
+      <section class="stage-wrap">
+        <canvas id="game" width="960" height="640" aria-label="ゲーム画面"></canvas>
+        <div class="start-overlay" id="startOverlay">
+          <h1>ブロックくずして</h1>
+          <p>← → / A D / マウスでバーを動かす。顔に当たるとアウト</p>
+          <button id="startButton" type="button">スタート</button>
+        </div>
+      </section>
+
+      <aside class="status-panel" aria-label="ステータス">
+        <div class="status-block">
+          <span class="status-label">レベル</span>
+          <strong id="levelText">1</strong>
+        </div>
+        <div class="status-block">
+          <span class="status-label">残りデッカ</span>
+          <strong id="livesText">3</strong>
+        </div>
+        <div class="status-block compact">
+          <span class="status-label">スコア</span>
+          <strong id="scoreText">0</strong>
+        </div>
+        <section class="settings" aria-label="設定">
+          <div class="settings-title">設定</div>
+          <label class="setting-row" for="faceSpeed">
+            <span>顔の速さ</span>
+            <output id="faceSpeedText" for="faceSpeed">ふつう</output>
+          </label>
+          <input id="faceSpeed" type="range" min="0.5" max="1.8" step="0.1" value="1" />
+          <label class="file-button" for="facePhoto">顔写真を選ぶ</label>
+          <input id="facePhoto" class="file-input" type="file" accept="image/*" />
+          <button id="clearFaceButton" class="subtle-button" type="button">写真を外す</button>
+        </section>
+        <div class="actions">
+          <button id="pauseButton" type="button" title="一時停止">一時停止</button>
+          <button id="resetButton" type="button" title="最初から">最初から</button>
+        </div>
+      </aside>
+    </main>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
